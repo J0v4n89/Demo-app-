@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: academichub-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: academichub
+      MYSQL_USER: academichub
+      MYSQL_PASSWORD: academichub123
+    ports:
+      - "3306:3306"
+    volumes:
+      - academichub_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  academichub_mysql:
